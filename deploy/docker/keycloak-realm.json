@@ -1,0 +1,41 @@
+{
+  "id": "atlas",
+  "realm": "atlas",
+  "enabled": true,
+  "users": [
+    {
+      "username": "atlas_admin",
+      "enabled": true,
+      "email": "admin@atlas.local",
+      "firstName": "Atlas",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin_password",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "realm-admin"
+        ]
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "atlas-client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "webOrigins": [
+        "*"
+      ],
+      "redirectUris": [
+        "*"
+      ]
+    }
+  ]
+}

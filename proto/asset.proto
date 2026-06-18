@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "atlas-monitoring/proto";
+
+service AssetService {
+  rpc BulkUpsertAssets(stream BulkUpsertRequest) returns (BulkUpsertResponse);
+}
+
+message AssetPayload {
+  string id = 1;
+  string tenant_id = 2;
+  string external_id = 3;
+  string source_system = 4; // kubernetes, docker, agent, aws
+  string type = 5;          // server, k8s_pod, microservice, database
+  map<string, string> labels = 6;
+  string health_status = 7; // healthy, warning, critical
+  int32 health_score = 8;
+  repeated string dependencies = 9; // list of asset IDs this asset depends on
+}
+
+message BulkUpsertRequest {
+  repeated AssetPayload assets = 1;
+}
+
+message BulkUpsertResponse {
+  int64 count = 1;
+  bool success = 2;
+  string message = 3;
+}
